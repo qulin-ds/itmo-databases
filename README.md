@@ -1,6 +1,12 @@
+<img align="right" width="126" height="112" src="./docs/pixel-database.gif" alt="Сервер базы данных">
+
 # Базы данных · ИТМО
 
-[PostgreSQL](#postgresql) · [ClickHouse](clickhouse/) · [Дашборд Grafana](clickhouse/stage5/05_Grafana.json)
+Четыре лабораторные по PostgreSQL и отдельный проект по ClickHouse на данных о продаже недвижимости.
+
+[Лабораторные](#postgresql) · [Замеры ClickHouse](clickhouse/) · [Дашборд Grafana](clickhouse/stage5/05_Grafana.json)
+
+<br clear="right">
 
 ## PostgreSQL
 
@@ -15,6 +21,6 @@
 
 ## ClickHouse
 
-На 31 млн сделок с недвижимостью я проверил, как типы данных, сортировка и проекции влияют на время запросов. Самый заметный результат дал JOIN со справочником. После группировки сделок до соединения и добавления проекции время сократилось с **652 до 3 мс**.
+На 31 млн сделок с недвижимостью я проверил, как типы данных, сортировка и проекции влияют на время запросов. Сначала я сгруппировал сделки, затем присоединил справочник. С учётом проекции время запроса сократилось с **652 до 3 мс**.
 
 [Замеры и запуск](clickhouse/) · [SQL](clickhouse/sql/) · [Поток данных](clickhouse/stage3/generator/Stage3.md) · [Кластер](clickhouse/stage4/)

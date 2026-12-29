@@ -1,6 +1,12 @@
-# ClickHouse · сделки с недвижимостью в Англии и Уэльсе
+<img align="right" width="126" height="112" src="./docs/pixel-cluster.gif" alt="Поток данных между узлами кластера">
 
-На данных [HM Land Registry](https://price-paid-data.publicdata.landregistry.gov.uk/pp-complete.csv) я сравнил пять запросов до и после изменения типов, порядка сортировки и добавления проекции. В таблице было больше 31 млн сделок. Размер на диске уменьшился с 1,19 GiB до 697,04 MiB.
+# ClickHouse · рынок недвижимости
+
+На данных о сделках в Англии и Уэльсе из [HM Land Registry](https://price-paid-data.publicdata.landregistry.gov.uk/pp-complete.csv) я сравнил пять запросов до и после изменения типов, порядка сортировки и добавления проекции. В таблице было больше 31 млн сделок. Размер на диске уменьшился с 1,19 GiB до 697,04 MiB.
+
+[Замеры](#замеры-из-отчёта) · [Запуск](#как-повторить) · [Кластер](stage4/) · [Grafana](stage5/05_Grafana.json)
+
+<br clear="right">
 
 ## Замеры из отчёта
 
