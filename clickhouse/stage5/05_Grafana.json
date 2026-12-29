@@ -1,0 +1,345 @@
+{
+  "title": "Продажи недвижимости",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-30d/d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Сделок",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT sum(deals) FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') ",
+          "format": 1,
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Городов",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT uniqExact(town) FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') ",
+          "format": 1,
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Минимум, £",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT min(toUInt32(min_price)) FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') ",
+          "format": 1,
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Максимум, £",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "locale",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT max(toUInt32(max_price)) FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') ",
+          "format": 1,
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Сделки по дням",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 14,
+        "h": 10
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT toDateTime(day, 'UTC') AS time, sum(deals) AS \"Сделки\" FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') GROUP BY day ORDER BY day",
+          "format": 0,
+          "queryType": "timeseries"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Сделки по городам",
+      "type": "barchart",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 4,
+        "w": 10,
+        "h": 10
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT town AS \"Город\", sum(deals) AS \"Сделки\" FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') GROUP BY town ORDER BY 2 DESC",
+          "format": 1,
+          "queryType": "table"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Продажи по датам и городам",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "${ch}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 9
+      },
+      "options": {},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "${ch}"
+          },
+          "editorType": "sql",
+          "rawSql": "SELECT day AS \"Дата\", town AS \"Город\", sum(deals) AS \"Сделки\", min(toUInt32(min_price)) AS \"Мин £\", max(toUInt32(max_price)) AS \"Макс £\" FROM real_estate.sales_day_live WHERE town != 'DEMO' AND day BETWEEN toDate(fromUnixTimestamp64Milli(${__from}), 'UTC') AND toDate(fromUnixTimestamp64Milli(${__to}), 'UTC') GROUP BY day,town ORDER BY day DESC,3 DESC",
+          "format": 1,
+          "queryType": "table"
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "datasource",
+        "name": "ch",
+        "label": "ClickHouse",
+        "query": "grafana-clickhouse-datasource",
+        "refresh": 1,
+        "options": [],
+        "current": {}
+      }
+    ]
+  }
+}

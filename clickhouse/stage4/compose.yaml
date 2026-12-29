@@ -1,0 +1,65 @@
+name: estate4
+x-node: &node
+  image: clickhouse/clickhouse-server:26.11
+  environment: &env
+    CLICKHOUSE_USER: student
+    CLICKHOUSE_PASSWORD: ${CH_PASSWORD:-student}
+    CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+  depends_on: [keeper]
+  ulimits:
+    nofile: {soft: 262144, hard: 262144}
+services:
+  keeper:
+    image: clickhouse/clickhouse-server:26.11
+    hostname: keeper
+    entrypoint: ["/usr/bin/clickhouse","keeper","--config-file=/etc/keeper.xml"]
+    volumes:
+      - ./config/keeper.xml:/etc/keeper.xml:ro
+      - keeper:/var/lib/clickhouse
+  s1r1:
+    <<: *node
+    hostname: s1r1
+    volumes:
+      - ./config/s1r1.xml:/etc/clickhouse-server/config.d/lab.xml:ro
+      - s1r1:/var/lib/clickhouse
+  s1r2:
+    <<: *node
+    hostname: s1r2
+    volumes:
+      - ./config/s1r2.xml:/etc/clickhouse-server/config.d/lab.xml:ro
+      - s1r2:/var/lib/clickhouse
+  s2r1:
+    <<: *node
+    hostname: s2r1
+    volumes:
+      - ./config/s2r1.xml:/etc/clickhouse-server/config.d/lab.xml:ro
+      - s2r1:/var/lib/clickhouse
+  s2r2:
+    <<: *node
+    hostname: s2r2
+    volumes:
+      - ./config/s2r2.xml:/etc/clickhouse-server/config.d/lab.xml:ro
+      - s2r2:/var/lib/clickhouse
+  gateway:
+    <<: *node
+    hostname: gateway
+    volumes:
+      - ./config/gateway.xml:/etc/clickhouse-server/config.d/lab.xml:ro
+      - gateway:/var/lib/clickhouse
+    ports: ["127.0.0.1:18123:8123"]
+  load:
+    profiles: [test]
+    image: python:3.12-alpine
+    network_mode: service:gateway
+    environment:
+      CH_PASSWORD: ${CH_PASSWORD:-student}
+    volumes:
+      - ./stream.py:/stream.py:ro
+    entrypoint: ["python","-u","/stream.py"]
+volumes:
+  s1r1: {}
+  s1r2: {}
+  s2r1: {}
+  s2r2: {}
+  gateway: {}
+  keeper: {}
